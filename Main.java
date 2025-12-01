@@ -8,13 +8,10 @@ import javafx.animation.AnimationTimer;
 
 public class Main extends Application {
 
-    public static final int TILE_SIZE = 25;
-    public static final int ROWS = 20;
-    public static final int COLS = 20;
-
     @Override
     public void start(Stage stage) {
-        Canvas canvas = new Canvas(COLS * TILE_SIZE, ROWS * TILE_SIZE);
+        Canvas canvas = new Canvas(GameController.COLS * GameController.TILE_SIZE,
+                                   GameController.ROWS * GameController.TILE_SIZE);
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
         GameController controller = new GameController(gc);
@@ -29,7 +26,16 @@ public class Main extends Application {
         Scene scene = new Scene(new StackPane(canvas));
 
         // Key controls
-        scene.setOnKeyPressed(event -> controller.handleKey(event.getCode()));
+        scene.setOnKeyPressed(event -> {
+            controller.handleKey(event.getCode());
+
+            // Press SPACE to restart if game over
+            switch(event.getCode()) {
+                case SPACE:
+                    if(controller.isGameOver()) controller.restartGame();
+                    break;
+            }
+        });
 
         stage.setTitle("Snake Game");
         stage.setScene(scene);
