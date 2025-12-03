@@ -3,7 +3,7 @@
     "configurations": [
         {
             "type": "java",
-            "name": "Launch JavaFX App",
+            "name": "Launch Snake Game",
             "request": "launch",
             "mainClass": "Main",
             "vmArgs": "--module-path \"/Users/rameen/Desktop/DSA project/lib\" --add-modules javafx.controls,javafx.fxml"
