@@ -16,7 +16,7 @@ public class GameBoard {
         this.cols = cols;
         this.grid = new int[rows][cols];
     }
-
+    
     public int[][] getGrid() {
         return grid;
     }
