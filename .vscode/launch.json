@@ -3,6 +3,20 @@
     "configurations": [
         {
             "type": "java",
+            "name": "SnakeGameDSA",
+            "request": "launch",
+            "mainClass": "SnakeGameDSA",
+            "projectName": "DSA game_e3cb37c0"
+        },
+        {
+            "type": "java",
+            "name": "SnakeGame",
+            "request": "launch",
+            "mainClass": "SnakeGame",
+            "projectName": "DSA game_e3cb37c0"
+        },
+        {
+            "type": "java",
             "name": "Launch Snake Game",
             "request": "launch",
             "mainClass": "Main",
