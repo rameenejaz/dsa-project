@@ -1,3 +1,4 @@
+//console based snake game using linked list data structure
 import java.util.Random;
 import java.util.Scanner;
 
