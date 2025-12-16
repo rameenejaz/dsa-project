@@ -46,7 +46,7 @@ public class SnakeGameEngine {
         // Start with 3 segments in center, facing right
         int startX = COLUMNS / 2;
         int startY = ROWS / 2;
-        snake.addFirst(new Point(startX, startY));
+        snake.addFirst(new Point(startX, startY)); 
         snake.addLast(new Point(startX - 1, startY));
         snake.addLast(new Point(startX - 2, startY));
         
@@ -67,7 +67,8 @@ public class SnakeGameEngine {
     public void changeDirection(Direction newDir) {
         if (!moved) return; // Prevent multiple changes between ticks
         // Prevent reversing into itself
-        if (currentDirection.isOpposite(newDir)) return;
+        if (currentDirection.isOpposite(newDir)) 
+            return; //if right and tries to go left, return
         nextDirection = newDir;
         moved = false;
     }
@@ -91,7 +92,7 @@ public class SnakeGameEngine {
         if (isWallCollision(newHead)) {
             running = false;
             updateHighScore();
-            return new GameUpdateResult(false, false, true);
+            return new GameUpdateResult(false, false, true); //updated is true when snake moved, and false when game was over and nothing changed
         }
         
         // Check food collision
@@ -104,9 +105,9 @@ public class SnakeGameEngine {
             return new GameUpdateResult(false, false, true);
         }
         
-        // Move snake
+        // Move snake and add a head temporarily
         snake.addFirst(newHead);
-        
+        // if it eats food, do not remove tail and update score
         if (ateFood) {
             // Food eaten - grow snake and update score
             score += food.type.points;
@@ -137,29 +138,29 @@ public class SnakeGameEngine {
      * Check if point collides with snake body
      */
     private boolean isSelfCollision(Point point, boolean ateFood) {
-        if (!snake.contains(point)) {
+        if (!snake.contains(point)) { //if the snake does not contain the point, no collision
             return false;
         }
         // Allow collision with tail only if we're not eating (tail will move)
         Point tail = snake.peekLast();
-        return !(point.equals(tail) && !ateFood);
+        return !(point.equals(tail) && !ateFood); //return true when colliding with body except tail when not eating
     }
     
     /**
      * Place food at a random empty location
      */
     private void placeFood() {
-        int attempts = 0;
+        int attempts = 0; //keeps track of the attempts to find empty space
         int maxAttempts = COLUMNS * ROWS * 2; // Prevent infinite loop
         
         while (attempts < maxAttempts) {
-            int fx = random.nextInt(COLUMNS);
-            int fy = random.nextInt(ROWS);
-            Point p = new Point(fx, fy);
+            int fx = random.nextInt(COLUMNS); //fx represents columns
+            int fy = random.nextInt(ROWS);  //fy represents rows
+            Point p = new Point(fx, fy); 
             
             if (!snake.contains(p)) {
                 // Randomly select food type with weighted probability
-                FoodType type = getRandomFoodType();
+                FoodType type = getRandomFoodType(); //from blue,red and green
                 food = new FoodItem(p, type);
                 return;
             }
@@ -167,9 +168,9 @@ public class SnakeGameEngine {
         }
         
         // Fallback: if no empty space found, place at (0,0) if available
-        Point fallback = new Point(0, 0);
+        Point fallback = new Point(0, 0); //runs only when attemps exceed maxAttempts
         if (!snake.contains(fallback)) {
-            food = new FoodItem(fallback, FoodType.BLUE);
+            food = new FoodItem(fallback, FoodType.BLUE); //place blue food of lowest value and rapid no speed incrase 
         }
     }
     
@@ -178,7 +179,7 @@ public class SnakeGameEngine {
      * Blue (common), Green (medium), Red (rare)
      */
     private FoodType getRandomFoodType() {
-        int roll = random.nextInt(100);
+        int roll = random.nextInt(100); //probability of generating a random number between 0-99
         if (roll < 50) {
             return FoodType.BLUE; // 50% chance
         } else if (roll < 80) {
@@ -198,7 +199,7 @@ public class SnakeGameEngine {
     }
     
     // Getters for game state
-    public Iterable<Point> getSnakeIterable() {
+    public Iterable<Point> getSnakeIterable() { //allows read-only access to snake body by UI, no add/remove can be done 
         return snake;
     }
     
@@ -253,15 +254,17 @@ public class SnakeGameEngine {
         }
         
         @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
-            if (!(o instanceof Point)) return false;
+        public boolean equals(Object o) { //checks for self collision of snake body
+            if (this == o) 
+                return true;
+            if (!(o instanceof Point)) 
+                return false;
             Point p = (Point) o;
             return p.x == x && p.y == y;
         }
         
         @Override
-        public int hashCode() {
+        public int hashCode() { //if two objects are equal, they must have same hashcode
             return x * 31 + y;
         }
         
@@ -318,7 +321,7 @@ public class SnakeGameEngine {
      * Result of a game update tick
      */
     public static class GameUpdateResult {
-        public final boolean updated;
+        public final boolean updated; // true if snake moved, false if game over
         public final boolean foodEaten;
         public final boolean gameOver;
         
@@ -344,19 +347,21 @@ public class SnakeGameEngine {
             size = 0;
         }
 
-        public void addFirst(Point p) {
-            if (size >= segments.length) return; // board is full
+        public void addFirst(Point p) { //adds new head to the snake body
+            if (size >= segments.length) 
+                return; // board is full
             // shift right
             for (int i = size; i > 0; i--) {
-                segments[i] = segments[i - 1];
+                segments[i] = segments[i - 1]; //shift right
             }
-            segments[0] = p;
+            segments[0] = p; //new head at index 0
             size++;
         }
 
         public void addLast(Point p) {
-            if (size >= segments.length) return;
-            segments[size++] = p;
+            if (size >= segments.length) // board is full
+                return;
+            segments[size++] = p; //add new tail at the end
         }
 
         public Point peekFirst() {
@@ -375,7 +380,8 @@ public class SnakeGameEngine {
 
         public boolean contains(Point p) {
             for (int i = 0; i < size; i++) {
-                if (segments[i].equals(p)) return true;
+                if (segments[i].equals(p)) 
+                    return true; //found the point in snake body to prevent self collision
             }
             return false;
         }
@@ -390,16 +396,16 @@ public class SnakeGameEngine {
 
         @Override
         public java.util.Iterator<Point> iterator() {
-            return new java.util.Iterator<Point>() {
+            return new java.util.Iterator<Point>() { //iterator for snake body segments
                 private int index = 0;
 
                 @Override
-                public boolean hasNext() {
+                public boolean hasNext() { //checks if there is a next segment in the snake body
                     return index < size;
                 }
 
                 @Override
-                public Point next() {
+                public Point next() { //returns the next segment in the snake body
                     return segments[index++];
                 }
             };
