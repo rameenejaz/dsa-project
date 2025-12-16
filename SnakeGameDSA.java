@@ -132,31 +132,61 @@ public class SnakeGameDSA {
     }
 
     private void printBoard() {
-        char[][] board = new char[ROWS][COLUMNS];
+    // Nice symbols
+    final char EMPTY = ' ';
+    final char FOOD_CHAR = '●';
+    final char HEAD_CHAR = '◉';
+    final char BODY_CHAR = '■';
 
-        for (int y = 0; y < ROWS; y++)
-            for (int x = 0; x < COLUMNS; x++)
-                board[y][x] = '.';
+    char[][] board = new char[ROWS][COLUMNS];
 
-        board[food.y][food.x] = 'F';
-
-        Node current = head;
-        boolean isHead = true;
-        while (current != null) {
-            Point p = current.point;
-            board[p.y][p.x] = isHead ? 'H' : 'S';
-            isHead = false;
-            current = current.next;
+    // Fill with empty cells
+    for (int y = 0; y < ROWS; y++) {
+        for (int x = 0; x < COLUMNS; x++) {
+            board[y][x] = EMPTY;
         }
-
-        for (int y = 0; y < ROWS; y++) {
-            for (int x = 0; x < COLUMNS; x++) {
-                System.out.print(board[y][x] + " ");
-            }
-            System.out.println();
-        }
-        System.out.println("Score: " + score);
     }
+
+    // Place food
+    board[food.y][food.x] = FOOD_CHAR;
+
+    // Place snake
+    Node current = head;
+    boolean isHead = true;
+    while (current != null) {
+        Point p = current.point;
+        board[p.y][p.x] = isHead ? HEAD_CHAR : BODY_CHAR;
+        isHead = false;
+        current = current.next;
+    }
+
+    // Top border
+    System.out.println();
+    System.out.print("  ");
+    for (int x = 0; x < COLUMNS; x++) {
+        System.out.print("─ ");
+    }
+    System.out.println();
+
+    // Board rows with side borders
+    for (int y = 0; y < ROWS; y++) {
+        System.out.print("│ ");
+        for (int x = 0; x < COLUMNS; x++) {
+            System.out.print(board[y][x] + " ");
+        }
+        System.out.println("│");
+    }
+
+    // Bottom border
+    System.out.print("  ");
+    for (int x = 0; x < COLUMNS; x++) {
+        System.out.print("─ ");
+    }
+    System.out.println();
+
+    System.out.println("Score: " + score);
+}
+
 
     public void run() {
         while (running) {
