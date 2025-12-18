@@ -24,7 +24,7 @@ public class SnakeGameUI extends Application {
     
     // Colors
     private static final Color BACKGROUND_COLOR = Color.web("#202020");
-    private static final Color BORDER_COLOR = Color.web("#f0ebebff"); // Maroon
+    private static final Color BORDER_COLOR = Color.web("#f0ebebff"); // white border
     private static final Color GRID_COLOR_DARK = Color.web("#3a3a3a");
     private static final Color GRID_COLOR_LIGHT = Color.web("#2b2b2b");
     private static final Color SNAKE_HEAD_COLOR = Color.web("#00e676");
@@ -124,7 +124,7 @@ public class SnakeGameUI extends Application {
                     // Start the game with space key
                     gameStarted = true;
                     engine.reset();
-                    restartButton.setVisible(false);
+                    restartButton.setVisible(false); // Hide button when game started
                 } else if (!engine.isRunning()) {
                     // Restart after game over
                     engine.reset();
@@ -138,20 +138,22 @@ public class SnakeGameUI extends Application {
      * Start the game animation loop
      */
     private void startGameLoop() {
-        gameLoop = new AnimationTimer() {
+        gameLoop = new AnimationTimer() { //basically a timer that updates every 60 seconds
             private long lastUpdate = 0;
             
             @Override
-            public void handle(long now) {
-                if (lastUpdate == 0) {
+            public void handle(long now) {  
+                if (lastUpdate == 0) { //if no change, then dont update the game
                     lastUpdate = now;
-                    render();
+                    render(); //draw initial screen
                     return;
                 }
-                
-                long elapsed = now - lastUpdate;
+                 
+                long elapsed = now - lastUpdate; //time since last update in nanoseconds
+                 
+                 // Update game state based on engine speed
                 if (gameStarted && elapsed >= engine.getSpeed()) {
-                    lastUpdate = now;
+                    lastUpdate = now; //reset last update time
                     engine.update();
                     render();
                 } else {
@@ -186,11 +188,11 @@ public class SnakeGameUI extends Application {
         drawHUD();
         
         // Draw start screen or game over overlay
-        if (!gameStarted) {
+        if (!gameStarted) { // Show start screen
             drawStartScreen();
-            restartButton.setText("Start Game");
+            restartButton.setText("Start Game"); // Set button text to Start Game
             restartButton.setVisible(true);
-        } else if (!engine.isRunning()) {
+        } else if (!engine.isRunning()) { //here we check if game is over
             drawGameOverOverlay();
             restartButton.setText("Restart Game");
             restartButton.setVisible(true);
@@ -270,20 +272,37 @@ public class SnakeGameUI extends Application {
         }
     }
     
+
+
+
+
+
+
+
+
+
+
+
+
+//rameen's part starts here
+
     /**
      * Draw snake
      */
     private void drawSnake() {
-        Iterable<SnakeGameEngine.Point> snake = engine.getSnakeIterable();
-        if (engine.getSnakeLength() == 0) return;
+        Iterable<SnakeGameEngine.Point> snake = engine.getSnakeIterable(); //iterable of snake body segments
+        if (engine.getSnakeLength() == 0) 
+            return; // length of snake is zero, nothing to draw
 
-        SnakeGameEngine.Direction direction = engine.getDirection();
+        SnakeGameEngine.Direction direction = engine.getDirection(); //get current direction of snake head (eg; right, left, up, down)
+        
+         // Draw head and body segments
         boolean isHead = true;
         int segmentIndex = 0;
         
-        for (SnakeGameEngine.Point p : snake) {
+        for (SnakeGameEngine.Point p : snake) { //iterate through all snake body segments
             if (isHead) {
-                drawSnakeHead(p, direction);
+                drawSnakeHead(p, direction); 
                 isHead = false;
             } else {
                 drawSnakeBody(p, segmentIndex, engine.getSnakeLength());
@@ -298,10 +317,10 @@ public class SnakeGameUI extends Application {
     private void drawSnakeHead(SnakeGameEngine.Point p, SnakeGameEngine.Direction direction) {
         int x = p.x * BLOCK_SIZE + 2;
         int y = p.y * BLOCK_SIZE + 2;
-        int size = BLOCK_SIZE - 4;
+        int size = BLOCK_SIZE - 4; //snake head size slightly smaller than block size
         
         // Draw head body
-        gc.setFill(SNAKE_HEAD_COLOR);
+        gc.setFill(SNAKE_HEAD_COLOR); 
         gc.fillRoundRect(x, y, size, size, 8, 8);
         
         // Draw head border
@@ -347,7 +366,7 @@ public class SnakeGameUI extends Application {
      */
     private void drawSnakeBody(SnakeGameEngine.Point p, int index, int totalLength) {
         int x = p.x * BLOCK_SIZE + 3;
-        int y = p.y * BLOCK_SIZE + 3;
+        int y = p.y * BLOCK_SIZE + 3; //slightly inset for border
         int size = BLOCK_SIZE - 6;
         
         // Gradient effect based on position
@@ -370,7 +389,7 @@ public class SnakeGameUI extends Application {
     /**
      * Draw HUD (score, etc.)
      */
-    private void drawHUD() {
+    private void drawHUD() { //grid on top left which shows the high score 
         gc.setFill(TEXT_COLOR);
         gc.setFont(Font.font(18));
         gc.fillText("Score: " + engine.getScore(), 10, 20);
@@ -383,7 +402,7 @@ public class SnakeGameUI extends Application {
     /**
      * Draw start screen overlay
      */
-    private void drawStartScreen() {
+    private void drawStartScreen() { 
         // Semi-transparent overlay
         gc.setFill(GAME_OVER_OVERLAY);
         gc.fillRect(WIDTH / 4.0, HEIGHT / 3.0, WIDTH / 2.0, HEIGHT / 3.0);
@@ -412,7 +431,7 @@ public class SnakeGameUI extends Application {
     /**
      * Draw game over overlay
      */
-    private void drawGameOverOverlay() {
+    private void drawGameOverOverlay() { //the final box that appears when the game is over
         // Semi-transparent overlay
         gc.setFill(GAME_OVER_OVERLAY);
         gc.fillRect(WIDTH / 4.0, HEIGHT / 3.0, WIDTH / 2.0, HEIGHT / 3.0);
