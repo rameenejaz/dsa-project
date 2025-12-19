@@ -12,9 +12,9 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 
-/**
- * Frontend UI for Snake Game - handles all rendering and user input
- */
+
+ // Frontend UI for Snake Game - handles all rendering and user input
+ 
 public class SnakeGameUI extends Application {
     
     // UI Configuration
