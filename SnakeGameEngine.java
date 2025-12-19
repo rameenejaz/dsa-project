@@ -1,3 +1,4 @@
+//logic of the game
 import java.util.Random;
 
 public class SnakeGameEngine {
