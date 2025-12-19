@@ -12,9 +12,9 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 
-/**
- * Frontend UI for Snake Game - handles all rendering and user input
- */
+
+ // Frontend UI for Snake Game - handles all rendering and user input
+ 
 public class SnakeGameUI extends Application {
     
     // UI Configuration
@@ -24,7 +24,7 @@ public class SnakeGameUI extends Application {
     
     // Colors
     private static final Color BACKGROUND_COLOR = Color.web("#202020");
-    private static final Color BORDER_COLOR = Color.web("#f0ebebff"); // white border
+    private static final Color BORDER_COLOR = Color.WHITE;
     private static final Color GRID_COLOR_DARK = Color.web("#3a3a3a");
     private static final Color GRID_COLOR_LIGHT = Color.web("#2b2b2b");
     private static final Color SNAKE_HEAD_COLOR = Color.web("#00e676");
@@ -192,7 +192,7 @@ public class SnakeGameUI extends Application {
             drawStartScreen();
             restartButton.setText("Start Game"); // Set button text to Start Game
             restartButton.setVisible(true);
-        } else if (!engine.isRunning()) { //here we check if game is over
+        } else if (!engine.isRunning()) {
             drawGameOverOverlay();
             restartButton.setText("Restart Game");
             restartButton.setVisible(true);
@@ -272,37 +272,20 @@ public class SnakeGameUI extends Application {
         }
     }
     
-
-
-
-
-
-
-
-
-
-
-
-
-//rameen's part starts here
-
     /**
      * Draw snake
      */
     private void drawSnake() {
-        Iterable<SnakeGameEngine.Point> snake = engine.getSnakeIterable(); //iterable of snake body segments
-        if (engine.getSnakeLength() == 0) 
-            return; // length of snake is zero, nothing to draw
+        Iterable<SnakeGameEngine.Point> snake = engine.getSnakeIterable();
+        if (engine.getSnakeLength() == 0) return;
 
-        SnakeGameEngine.Direction direction = engine.getDirection(); //get current direction of snake head (eg; right, left, up, down)
-        
-         // Draw head and body segments
+        SnakeGameEngine.Direction direction = engine.getDirection();
         boolean isHead = true;
         int segmentIndex = 0;
         
-        for (SnakeGameEngine.Point p : snake) { //iterate through all snake body segments
+        for (SnakeGameEngine.Point p : snake) {
             if (isHead) {
-                drawSnakeHead(p, direction); 
+                drawSnakeHead(p, direction);
                 isHead = false;
             } else {
                 drawSnakeBody(p, segmentIndex, engine.getSnakeLength());
@@ -317,10 +300,10 @@ public class SnakeGameUI extends Application {
     private void drawSnakeHead(SnakeGameEngine.Point p, SnakeGameEngine.Direction direction) {
         int x = p.x * BLOCK_SIZE + 2;
         int y = p.y * BLOCK_SIZE + 2;
-        int size = BLOCK_SIZE - 4; //snake head size slightly smaller than block size
+        int size = BLOCK_SIZE - 4;
         
         // Draw head body
-        gc.setFill(SNAKE_HEAD_COLOR); 
+        gc.setFill(SNAKE_HEAD_COLOR);
         gc.fillRoundRect(x, y, size, size, 8, 8);
         
         // Draw head border
@@ -366,7 +349,7 @@ public class SnakeGameUI extends Application {
      */
     private void drawSnakeBody(SnakeGameEngine.Point p, int index, int totalLength) {
         int x = p.x * BLOCK_SIZE + 3;
-        int y = p.y * BLOCK_SIZE + 3; //slightly inset for border
+        int y = p.y * BLOCK_SIZE + 3;
         int size = BLOCK_SIZE - 6;
         
         // Gradient effect based on position
@@ -389,7 +372,7 @@ public class SnakeGameUI extends Application {
     /**
      * Draw HUD (score, etc.)
      */
-    private void drawHUD() { //grid on top left which shows the high score 
+    private void drawHUD() {
         gc.setFill(TEXT_COLOR);
         gc.setFont(Font.font(18));
         gc.fillText("Score: " + engine.getScore(), 10, 20);
@@ -402,7 +385,7 @@ public class SnakeGameUI extends Application {
     /**
      * Draw start screen overlay
      */
-    private void drawStartScreen() { 
+    private void drawStartScreen() {
         // Semi-transparent overlay
         gc.setFill(GAME_OVER_OVERLAY);
         gc.fillRect(WIDTH / 4.0, HEIGHT / 3.0, WIDTH / 2.0, HEIGHT / 3.0);
@@ -431,7 +414,7 @@ public class SnakeGameUI extends Application {
     /**
      * Draw game over overlay
      */
-    private void drawGameOverOverlay() { //the final box that appears when the game is over
+    private void drawGameOverOverlay() {
         // Semi-transparent overlay
         gc.setFill(GAME_OVER_OVERLAY);
         gc.fillRect(WIDTH / 4.0, HEIGHT / 3.0, WIDTH / 2.0, HEIGHT / 3.0);
